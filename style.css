@@ -30,6 +30,11 @@ header {
   padding: 20px 8%;
 }
 
+.logo span span {
+  color: aqua;
+}
+
+
 .logo span {
   font-size: 24px;
   font-weight: bold;
@@ -75,7 +80,9 @@ nav ul li a:hover {
 /* Greeting */
 .home-content h3 {
   font-size: 25px;
+  margin-top: 30px;
   margin-bottom: 10px;
+  padding-left: 30px;
 }
 
 /* Main Name */
