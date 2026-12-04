@@ -204,3 +204,88 @@ async function loadGitHubContributions() {
 
 // Run the function
 loadGitHubContributions();
+
+
+// DARK AND LIGHT MODE
+
+const themeToggle = document.querySelector('#theme-toggle');
+const themeIcon = themeToggle.querySelector('i');
+
+// Load the saved theme
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme === 'light') {
+  document.body.classList.add('light-theme');
+  themeIcon.classList.replace('fa-sun', 'fa-moon');
+  themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+}
+
+// Switch themes when clicked
+themeToggle.addEventListener('click', () => {
+
+  document.body.classList.toggle('light-theme');
+
+  const isLight = document.body.classList.contains('light-theme');
+
+  if (isLight) {
+    themeIcon.classList.replace('fa-sun', 'fa-moon');
+    localStorage.setItem('theme', 'light');
+    themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+  } else {
+    themeIcon.classList.replace('fa-moon', 'fa-sun');
+    localStorage.setItem('theme', 'dark');
+    themeToggle.setAttribute('aria-label', 'Switch to light mode');
+  }
+
+});
+
+// BACK TO TOP BUTTON
+
+const backToTop = document.querySelector('#back-to-top');
+
+// Show button after scrolling down
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTop.classList.add('show');
+  } else {
+    backToTop.classList.remove('show');
+  }
+});
+
+// Scroll smoothly to the top
+backToTop.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+
+// SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(
+  '#about, #skills, #projects, #contact'
+);
+
+// Add the reveal class to each section
+revealElements.forEach((element) => {
+  element.classList.add('reveal');
+});
+
+// Observe sections as they enter the screen
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+
+      // Stop observing after the animation happens
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+// Start observing
+revealElements.forEach((element) => {
+  revealObserver.observe(element);
+});
