@@ -21,18 +21,29 @@
 
       <!-- Logo -->
       <div class="logo">
+        <i class="fa-solid fa-code"></i>
         <span>AB<span class="g">G.</span></span>
       </div>
 
       <!-- Navigation -->
       <nav>
         <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#home">
+              <i class="fa-solid fa-house"></i>
+              Home</a></li>
+          <li><a href="#about">
+              <i class="fa-solid fa-user"></i>
+              About</a></li>
+          <li><a href="#skills">
+              <i class="fa-solid fa-code"></i>
+              Skills</a></li>
+          <li><a href="#projects">
+              <i class="fa-solid fa-desktop"></i>
+              Projects</a></li>
           <!-- <li><a href="#education">Education</a></li> -->
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact">
+              <i class="fa-solid fa-envelope"></i>
+              Contact</a></li>
         </ul>
       </nav>
 
@@ -52,7 +63,9 @@
 
           <h1>Abirham Getnet</h1>
 
-          <h2>Software Engineering Student</h2>
+          <h2 class="changing-text">
+            <span class="text"></span>
+          </h2>
 
           <p>
             I'm a Software Engineering student at
@@ -64,31 +77,27 @@
             and building creative solutions.
           </p>
 
+
           <!-- Action Buttons -->
           <div class="home-buttons">
 
-            <a href="#projects">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-laptop-code"></i>
               View My Projects
             </a>
 
-            <a href="#contact">
-              Contact Me
+            <a href="#contact" class="btn btn-secondary">
+              <i class="fa-solid fa-paper-plane"></i>
+              Get In Touch
+            </a>
+
+            <a href="cv.pdf" download class="btn btn-cv">
+              <i class="fa-solid fa-download"></i>
+              Download CV
             </a>
 
           </div>
 
-          <!-- Social Links -->
-          <div class="social-links">
-
-            <a href="https://github.com/abirhamg" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-
-            <a href="https://www.linkedin.com/in/abirham-getnet/" target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-
-          </div>
 
         </div>
 
@@ -155,6 +164,60 @@
 
           </div>
 
+          <!-- GitHub Contribution Calendar -->
+          <div class="github-contributions">
+
+            <h3>My GitHub Contributions</h3>
+
+            <p class="contribution-description">
+              My coding activity throughout 2026.
+            </p>
+
+            <div class="contribution-header">
+              <h4>2026 Contributions</h4>
+              <span id="contribution-total">Loading...</span>
+            </div>
+
+            <div class="contribution-calendar-wrapper">
+
+              <!-- Month names -->
+              <div id="contribution-months"></div>
+
+              <div class="contribution-content">
+
+                <!-- Weekday names -->
+                <div class="weekday-labels">
+                  <span>Sun</span>
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                  <span>Sat</span>
+                </div>
+
+                <!-- Contribution squares -->
+                <div id="contribution-calendar"></div>
+
+              </div>
+            </div>
+
+            <!-- Contribution color legend -->
+            <div class="contribution-legend">
+              <span>Less</span>
+              <span class="level-0"></span>
+              <span class="level-1"></span>
+              <span class="level-2"></span>
+              <span class="level-3"></span>
+              <span class="level-4"></span>
+              <span>More</span>
+            </div>
+
+            <a href="https://github.com/abirhamg" target="_blank" rel="noopener noreferrer" class="github-profile-link">
+              View My GitHub Profile →
+            </a>
+
+          </div>
         </div>
 
       </section>
@@ -216,6 +279,7 @@
       </section>
 
 
+
       <!-- Projects Section -->
       <section id="projects">
         <div class="projects-content">
@@ -231,20 +295,31 @@
 
           <div class="projects-container">
 
+            <!-- Amazon Project -->
             <div class="project-card">
+              <div class="project-image">
+                <img src="amazon.png" alt="Amazon e-commerce project screenshot">
+              </div>
+
               <div class="project-info">
                 <h3>Amazon E-commerce Project</h3>
+
                 <p>
                   An Amazon-inspired e-commerce website where
                   users can explore products and interact with
                   shopping cart features.
                 </p>
 
+                <div class="tech-stack">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                </div>
+
                 <div class="project-links">
                   <a href="https://github.com/abirhamg/amazon-e-commerce-clone" target="_blank"
                     rel="noopener noreferrer">
-                    <img class="github-icon"
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="">
+                    <i class="devicon-github-original"></i>
                     Code
                   </a>
 
@@ -257,19 +332,30 @@
               </div>
             </div>
 
+            <!-- Rock Paper Scissors -->
             <div class="project-card">
+              <div class="project-image">
+                <img src="rock-paper-scissors.png" alt="Rock Paper Scissors game screenshot">
+              </div>
+
               <div class="project-info">
                 <h3>Rock Paper Scissors Game</h3>
+
                 <p>
                   An interactive game where users play against
                   the computer. It uses JavaScript to handle
                   game rules, random choices, and score tracking.
                 </p>
 
+                <div class="tech-stack">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                </div>
+
                 <div class="project-links">
                   <a href="https://github.com/abirhamg/rock-paper-scissors" target="_blank" rel="noopener noreferrer">
-                    <img class="github-icon"
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="">
+                    <i class="devicon-github-original"></i>
                     Code
                   </a>
 
@@ -281,19 +367,30 @@
               </div>
             </div>
 
+            <!-- To-Do List -->
             <div class="project-card">
+              <div class="project-image">
+                <img src="to-do-list.png" alt="To-Do List application screenshot">
+              </div>
+
               <div class="project-info">
                 <h3>To-Do List Application</h3>
+
                 <p>
                   A task management application that allows
                   users to add, organize, delete, and keep track
                   of their daily tasks.
                 </p>
 
+                <div class="tech-stack">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                </div>
+
                 <div class="project-links">
                   <a href="https://github.com/abirhamg/To-Do-List" target="_blank" rel="noopener noreferrer">
-                    <img class="github-icon"
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="">
+                    <i class="devicon-github-original"></i>
                     Code
                   </a>
 
@@ -305,19 +402,30 @@
               </div>
             </div>
 
+            <!-- Calculator -->
             <div class="project-card">
+              <div class="project-image">
+                <img src="calculator.png" alt="Calculator application screenshot">
+              </div>
+
               <div class="project-info">
                 <h3>Calculator Application</h3>
+
                 <p>
                   A simple interactive calculator that performs
                   basic mathematical operations with a clean
                   and user-friendly interface.
                 </p>
 
+                <div class="tech-stack">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                </div>
+
                 <div class="project-links">
                   <a href="https://github.com/abirhamg/Calculator" target="_blank" rel="noopener noreferrer">
-                    <img class="github-icon"
-                      src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="">
+                    <i class="devicon-github-original"></i>
                     Code
                   </a>
 
@@ -435,7 +543,9 @@
           </div>
 
           <p class="copyright">
-            &copy; 2026 All Rights Reserved.
+          <h4>Bahir Dar</h4>
+          <pre> </pre>
+          &copy; 2026 All Rights Reserved.
           </p>
 
         </div>
@@ -447,7 +557,7 @@
 
   </div>
 
-
+  <script src="script.js"></script>
 </body>
 
 </html>

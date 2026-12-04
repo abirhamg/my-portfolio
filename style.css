@@ -34,6 +34,21 @@ header {
   color: aqua;
 }
 
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.logo i {
+  font-size: 20px;
+  color: #38BDF8;
+}
+
+
 
 .logo span {
   font-size: 24px;
@@ -54,11 +69,19 @@ nav ul li a {
   text-decoration: none;
   color: #ffffff;
   font-size: 16px;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
+/* Hover effect */
 nav ul li a:hover {
   color: #a78bfa;
+}
+
+/* Active section effect */
+nav ul li a.active {
+  color: #a78bfa;
+  /* border-bottom: 2px solid #38BDF8; */
+  padding-bottom: 5px;
 }
 
 /* Home Section */
@@ -93,9 +116,18 @@ nav ul li a:hover {
 }
 
 /* Professional Title */
-.home-content h2 {
-  font-size: 27px;
-  margin-bottom: 20px;
+.changing-text span {
+  color: #F59E0B;
+  border-right: 3px solid #F59E0B;
+  padding-right: 5px;
+  padding-left: 50px;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
 }
 
 /* Description */
@@ -106,46 +138,67 @@ nav ul li a:hover {
   margin-bottom: 25px;
 }
 
+
 /* Buttons Container */
 .home-buttons {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
   margin-bottom: 25px;
 }
 
-/* Buttons */
+/* Common Button Style */
 .home-buttons a {
-  display: inline-block;
-  padding: 12px 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 12px 22px;
   border: 2px solid #8b5cf6;
   border-radius: 30px;
 
   text-decoration: none;
   color: white;
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 600;
 
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
-.home-buttons a:hover {
+/* Projects Button */
+.btn-primary {
   background-color: #8b5cf6;
 }
 
-/* Social Links */
-.social-links {
-  display: flex;
-  gap: 25px;
+/* Hire Me Button */
+.btn-secondary {
+  background-color: transparent;
+  border-color: #38BDF8 !important;
 }
 
-.social-links a {
+.btn-secondary:hover {
+  background-color: #38BDF8;
+  color: #0f1424;
+}
+
+/* Download CV Button */
+.btn-cv {
+  background-color: transparent;
+}
+
+.btn-cv:hover {
+  background-color: #8b5cf6;
+  transform: translateY(-3px);
+}
+
+/* General Hover */
+.btn-primary:hover {
+  background-color: transparent;
   color: #a78bfa;
-  text-decoration: none;
-  font-size: 16px;
+  transform: translateY(-3px);
 }
 
-.social-links a:hover {
-  color: white;
-}
 
 /* Profile Image Placeholder */
 .profile-photo {
@@ -410,7 +463,192 @@ nav ul li a:hover {
   }
 }
 
+/* git hub contribution */
 
+/* GitHub Contribution Section */
+
+.github-contributions {
+  margin-top: 50px;
+  padding: 30px;
+  background-color: #171d30;
+  border: 1px solid #51417b;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.github-contributions h3 {
+  color: #38BDF8;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.contribution-description {
+  color: #b8bfd3;
+  margin-bottom: 25px;
+}
+
+.contribution-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.contribution-header h4 {
+  color: white;
+  font-size: 1.1rem;
+}
+
+#contribution-total {
+  color: #b8bfd3;
+  font-size: 14px;
+}
+
+/* Calendar container */
+
+.contribution-calendar-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.contribution-months {
+  margin-left: 40px;
+}
+
+#contribution-months {
+  display: grid;
+  grid-template-columns: repeat(53, 18px);
+  width: max-content;
+  margin-left: 40px;
+  margin-bottom: 8px;
+  height: 18px;
+  color: #b8bfd3;
+  font-size: 11px;
+}
+
+.contribution-content {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+}
+
+/* Weekday labels */
+
+.weekday-labels {
+  display: grid;
+  grid-template-rows: repeat(7, 14px);
+  gap: 4px;
+  color: #b8bfd3;
+  font-size: 10px;
+  text-align: right;
+}
+
+.weekday-labels span {
+  line-height: 14px;
+}
+
+/* Contribution squares */
+
+#contribution-calendar {
+  display: grid;
+  grid-template-rows: repeat(7, 14px);
+  grid-auto-flow: column;
+  grid-auto-columns: 14px;
+  gap: 4px;
+}
+
+.contribution-day {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.contribution-day:hover {
+  transform: scale(1.3);
+}
+
+/* GitHub green colors */
+
+.contribution-day.level-0,
+.contribution-legend .level-0 {
+  background-color: #212b36;
+}
+
+.contribution-day.level-1,
+.contribution-legend .level-1 {
+  background-color: #0e4429;
+}
+
+.contribution-day.level-2,
+.contribution-legend .level-2 {
+  background-color: #006d32;
+}
+
+.contribution-day.level-3,
+.contribution-legend .level-3 {
+  background-color: #26a641;
+}
+
+.contribution-day.level-4,
+.contribution-legend .level-4 {
+  background-color: #39d353;
+}
+
+/* Color legend */
+
+.contribution-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: #b8bfd3;
+  font-size: 12px;
+}
+
+.contribution-legend span:not(:first-child):not(:last-child) {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* GitHub profile link */
+
+.github-profile-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #38BDF8;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.github-profile-link:hover {
+  color: white;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+  .github-contributions {
+    padding: 18px;
+  }
+
+  .github-contributions h3 {
+    font-size: 1.4rem;
+  }
+
+  .contribution-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
 
 
 /* Skills Section */
@@ -523,7 +761,8 @@ nav ul li a:hover {
 
 
 
-/* Projects Section */
+
+/* PROJECTS SECTION */
 #projects {
   padding: 100px 8%;
   background-color: #0f1424;
@@ -550,17 +789,19 @@ nav ul li a:hover {
   margin: 0 auto 50px;
 }
 
+/* PROJECT GRID */
 .projects-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px;
 }
 
+/* PROJECT CARD */
 .project-card {
   background-color: #171d30;
   border: 1px solid #51417b;
   border-radius: 15px;
-  padding: 30px;
+  overflow: hidden;
   transition: 0.3s ease;
 }
 
@@ -568,6 +809,31 @@ nav ul li a:hover {
   transform: translateY(-8px);
   border-color: #a78bfa;
   box-shadow: 0 10px 25px rgba(167, 139, 250, 0.15);
+}
+
+/* PROJECT IMAGE */
+.project-image {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background-color: #0f1424;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.05);
+}
+
+/* PROJECT INFORMATION */
+.project-info {
+  padding: 25px;
 }
 
 .project-info h3 {
@@ -579,48 +845,87 @@ nav ul li a:hover {
 .project-info p {
   color: #b8bfd3;
   line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* TECHNOLOGY TAGS */
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 25px;
 }
 
+.tech-stack span {
+  background-color: rgba(167, 139, 250, 0.12);
+  color: #a78bfa;
+  border: 1px solid #51417b;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* PROJECT LINKS */
 .project-links {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .project-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   text-decoration: none;
   color: #ffffff;
   background-color: #51417b;
   padding: 10px 18px;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 14px;
   transition: 0.3s ease;
 }
 
 .project-links a:hover {
   background-color: #a78bfa;
   color: #0f1424;
-}
-
-.github-icon {
-  width: 18px;
-  height: 18px;
-}
-
-.project-links a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
+  transform: translateY(-3px);
 }
 
 .project-links i {
-  font-size: 16px;
+  font-size: 17px;
 }
+
+/* RESPONSIVE PROJECTS */
+@media screen and (max-width: 768px) {
+  .projects-container {
+    grid-template-columns: 1fr;
+  }
+
+  #projects {
+    padding: 80px 6%;
+  }
+
+  .project-image {
+    height: 220px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .projects-content h2 {
+    font-size: 2rem;
+  }
+
+  .project-info {
+    padding: 20px;
+  }
+
+  .project-image {
+    height: 190px;
+  }
+}
+
 
 
 
