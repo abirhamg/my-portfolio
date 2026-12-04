@@ -1214,3 +1214,18 @@ nav ul li a.active {
     scroll-behavior: auto;
   }
 }
+
+/* Fix Home section spacing on small screens */
+@media (max-width: 768px) {
+  #home {
+    padding-top: 100px;
+    min-height: auto;
+  }
+}
+
+/* Smaller phones */
+@media (max-width: 480px) {
+  #home {
+    padding-top: 140px;
+  }
+}
